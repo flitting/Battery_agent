@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local vector stores
+vector_db/
+
+openai_key.key
+
+.codex/
+.agents/
+
+# Mock backend runtime artifacts
+back_end/generated/

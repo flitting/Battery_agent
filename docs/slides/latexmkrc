@@ -1,0 +1,2 @@
+$pdflatex = 'lualatex %O %S';
+$lualatex = 'lualatex %O %S';

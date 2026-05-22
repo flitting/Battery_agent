@@ -1,0 +1,123 @@
+% Compile from this directory with:
+% latexmk -lualatex battery_soh_project_cn.tex
+% The deck follows the SimplePlus Beamer template.
+\documentclass[8pt,aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{SimplePlus}
+
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\setsansfont{Noto Sans CJK SC}
+\setmainfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}
+\graphicspath{{../../}{../../screenshots/}{../../images/}}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setbeamerfont{title}{size=\Large}
+\setbeamerfont{subtitle}{size=\small}
+\setbeamerfont{author}{size=\scriptsize}
+\setbeamerfont{institute}{size=\scriptsize}
+\setbeamerfont{date}{size=\scriptsize}
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{framesubtitle}{size=\footnotesize}
+\setbeamerfont{block title}{size=\footnotesize}
+\setbeamerfont{block body}{size=\scriptsize}
+\setbeamerfont{caption}{size=\tiny}
+\setbeamerfont{footline}{size=\tiny}
+
+\newcommand{\code}[1]{\texttt{\scriptsize #1}}
+\newcommand{\SOH}{\mathrm{SOH}}
+
+\title{电池寿命预测与本地文献问答系统}
+\subtitle{AI 大模型算法工程师面试任务实现说明}
+\author{项目汇报}
+\institute{AI 大模型算法工程师面试}
+\date{\today}
+
+\begin{document}
+\scriptsize
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\section{题目一：电池寿命预测}
+
+\begin{frame}{寿命预测方法与结果}
+    \begin{columns}[T]
+        \column{0.31\textwidth}
+        \begin{block}{数据与模型}
+            \begin{itemize}
+                \item 输入：Cycle index 与 SOH
+                \item 训练：前 100 圈
+                \item 预处理：5 点滚动中位数
+            \end{itemize}
+            \[
+                \SOH(n)=\SOH_0+A(1-e^{-bn})-k n^{\alpha}
+            \]
+            搜索 $b,\alpha$，拟合其余线性系数。
+        \end{block}
+
+        \begin{block}{关键点输出}
+            \begin{tabular}{lr}
+                \toprule
+                圈数 & 预测 SOH \\
+                \midrule
+                500 & 0.798608 \\
+                1000 & -0.595421 \\
+                \bottomrule
+            \end{tabular}
+        \end{block}
+
+        \column{0.67\textwidth}
+        \begin{columns}[T]
+            \column{0.49\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{soh_first_100_model_comparison.png}\\
+            \tiny 前 100 圈拟合结果
+            \column{0.49\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{soh_prediction.png}\\
+            \tiny 预测曲线与关键点标注
+        \end{columns}
+        \vspace{0.18cm}
+        \begin{block}{说明}
+            输出包含训练段对比、完整外推曲线和指定循环圈数预测值。
+            1000 圈结果反映该原型模型在长周期外推时仍需结合物理约束评估。
+        \end{block}
+    \end{columns}
+\end{frame}
+
+\section{题目二：本地文献问答系统}
+
+\begin{frame}{系统结构与数据流}
+    \centering
+    \includegraphics[width=0.94\linewidth,height=0.69\textheight,keepaspectratio]{screenshots/system_structure.png}
+    
+    \tiny 代码结构图
+\end{frame}
+
+\begin{frame}{前端结果核验}
+    \begin{columns}[T]
+        \column{0.46\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.71\textheight,keepaspectratio]{screenshots/reference_display.png}\\
+        \tiny 文献问答结果与引用片段
+
+        \column{0.46\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.71\textheight,keepaspectratio]{screenshots/multi-image_display.png}\\
+        \tiny 同一轮会话返回多张预测曲线
+    \end{columns}
+\end{frame}
+
+\begin{frame}{前端结果核验 - CSV 上传}
+    \centering
+    \includegraphics[width=0.94\linewidth,height=0.72\textheight,keepaspectratio]{screenshots/upload_csv.png}\\
+    \tiny CSV 上传后的预测值与图像
+\end{frame}
+
+\end{document}

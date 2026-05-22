@@ -1,0 +1,22 @@
+[project]
+name = "tinghua-interview"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "langchain-chroma",
+    "langchain-core",
+    "langchain-huggingface",
+    "langchain-text-splitters",
+    "matplotlib>=3.9.2",
+    "numpy>=1.26.4",
+    "openai>=2.38.0",
+    "pymupdf",
+    "pymysql>=1.2.0",
+    "python-multipart>=0.0.20",
+    "scikit-learn>=1.5.1",
+    "sentence-transformers",
+    "uvicorn[standard]>=0.30.0",
+]

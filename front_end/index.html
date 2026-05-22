@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>电池 SOH 助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <div class="product-mark">
+            <span class="cell-mark" aria-hidden="true"></span>
+            <div>
+              <strong>电池 SOH</strong>
+              <span>分析助手</span>
+            </div>
+          </div>
+          <button class="icon-button mobile-close" id="closeSidebar" title="关闭会话栏" aria-label="关闭会话栏">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <button class="new-chat" id="newChatButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          新建对话
+        </button>
+
+        <div class="session-heading">
+          <span>会话</span>
+          <span id="sessionCount">0</span>
+        </div>
+        <nav class="session-list" id="sessionList" aria-label="Conversation history"></nav>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <button class="icon-button mobile-menu" id="openSidebar" title="显示会话栏" aria-label="显示会话栏">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+          <div>
+            <h1 id="conversationTitle">新建电池对话</h1>
+            <p id="connectionState">连接后端中</p>
+          </div>
+        </header>
+
+        <section class="message-stream" id="messageStream" aria-live="polite"></section>
+
+        <form class="composer" id="composer">
+          <label class="upload-button" for="csvInput" title="上传 CSV">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <path d="m17 8-5-5-5 5M12 3v12"></path>
+            </svg>
+            CSV
+          </label>
+          <input id="csvInput" type="file" accept=".csv,text/csv" />
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="询问 SOH 预测、曲线生成或文献分析"
+            aria-label="输入消息"
+          ></textarea>
+          <button class="send-button" id="sendButton" type="submit" title="发送消息" aria-label="发送消息">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7"></path>
+            </svg>
+          </button>
+        </form>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
